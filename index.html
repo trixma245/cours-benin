@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politiques de Développement du Bénin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .table-of-contents {
+            background: #f8f9fa;
+            padding: 30px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .table-of-contents h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .toc-item {
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toc-item:hover {
+            background: #667eea;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .toc-item a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .secteur {
+            margin-bottom: 50px;
+            border-bottom: 3px solid #f0f0f0;
+            padding-bottom: 30px;
+        }
+
+        .secteur:last-child {
+            border-bottom: none;
+        }
+
+        .secteur-title {
+            font-size: 2em;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .domaine {
+            background: #f9f9f9;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .domaine-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-block {
+            margin-bottom: 20px;
+        }
+
+        .section-block h4 {
+            background: #667eea;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-block ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .section-block li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .section-block li:last-child {
+            border-bottom: none;
+        }
+
+        .section-block li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .problems li:before {
+            content: "⚠";
+        }
+
+        .solutions li:before {
+            content: "💡";
+        }
+
+        .objective h4 {
+            background: #28a745;
+        }
+
+        .efforts h4 {
+            background: #667eea;
+        }
+
+        .problems h4 {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .solutions h4 {
+            background: #17a2b8;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid #667eea;
+            color: #666;
+            font-style: italic;
+        }
+
+        .tip-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box strong {
+            color: #2196F3;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 15px;
+            }
+
+            .domaine {
+                padding: 15px;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            z-index: 1000;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+
+        .back-to-top.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 COURS : POLITIQUES DE DÉVELOPPEMENT DU BÉNIN</h1>
+            <p>Guide complet des stratégies de développement sectoriels</p>
+        </header>
+
+        <div class="table-of-contents">
+            <h2>📑 Table des matières</h2>
+            <div class="toc-grid">
+                <div class="toc-item"><a href="#primaire">🌾 Secteur Primaire</a></div>
+                <div class="toc-item"><a href="#agriculture">🌾 Agriculture</a></div>
+                <div class="toc-item"><a href="#elevage">🐄 Élevage</a></div>
+                <div class="toc-item"><a href="#peche">🐟 Pêche</a></div>
+                <div class="toc-item"><a href="#secondaire">🏭 Secteur Secondaire</a></div>
+                <div class="toc-item"><a href="#industrie">🏭 Industrie</a></div>
+                <div class="toc-item"><a href="#artisanat">🎨 Artisanat</a></div>
+                <div class="toc-item"><a href="#foret">🌲 Exploitation Forestière</a></div>
+                <div class="toc-item"><a href="#tertiaire">🛒 Secteur Tertiaire</a></div>
+                <div class="toc-item"><a href="#commerce">🛒 Commerce</a></div>
+                <div class="toc-item"><a href="#transports">🚗 Transports</a></div>
+                <div class="toc-item"><a href="#tourisme">🏖️ Tourisme</a></div>
+                <div class="toc-item"><a href="#telecom">📡 Télécommunications</a></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- SECTEUR PRIMAIRE -->
+            <div class="secteur" id="primaire">
+                <div class="secteur-title">🌾 SECTEUR PRIMAIRE</div>
+
+                <!-- AGRICULTURE -->
+                <div class="domaine" id="agriculture">
+                    <div class="domaine-title">🌾 AGRICULTURE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Faire du coton le vecteur d'une stratégie agricole diversifiée et intégrée, avec mécanisation et maîtrise de l'eau.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Mécanisation progressive de l'agriculture</li>
+                            <li>Développement des filières à haute valeur ajoutée (ananas, anacarde, maraîchers)</li>
+                            <li>Renforcement des filières conventionnelles (maïs, riz, manioc)</li>
+                            <li>Création de la Chambre Agricole et des 7 pôles de développement</li>
+                            <li>Fourniture d'intrants agricoles aux paysans</li>
+                            <li>Création des lycées agricoles et instituts agro-pastoraux</li>
+                            <li>Subventions à la filière cotonnière (ONASA)</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Faible mécanisation de l'agriculture</li>
+                            <li>Faible diversification des filières agricoles</li>
+                            <li>Utilisation de techniques archaïques (brûlis)</li>
+                            <li>Non maîtrise de l'eau</li>
+                            <li>Analphabétisme des agriculteurs</li>
+                            <li>Pauvreté de certains sols</li>
+                            <li>Absence de techniques modernes de conservation des produits</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Promouvoir la mécanisation de l'agriculture</li>
+                            <li>Promouvoir la diversification des filières agricoles</li>
+                            <li>Lutter contre les épizooties</li>
+                            <li>Promouvoir la culture des plantes fourragères</li>
+                            <li>Lutter contre les végétaux flottants</li>
+                            <li>Faciliter l'accès au crédit aux agriculteurs</li>
+                            <li>Mettre en valeur les vallées des fleuves Ouémé et Niger</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ÉLEVAGE -->
+                <div class="domaine" id="elevage">
+                    <div class="domaine-title">🐄 ÉLEVAGE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Moderniser les activités pastorales et assurer la sécurité alimentaire et nutritionnelle des populations en protéines animales.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Promotion de nouvelles techniques d'élevage</li>
+                            <li>Création des écoles et instituts agro-pastoraux</li>
+                            <li>Appui technique et financier des éleveurs</li>
+                            <li>Lutte contre les épizooties par renforcement des soins vétérinaires</li>
+                            <li>Création de couloirs de transhumance</li>
+                            <li>Création de retenues d'eau pour l'abreuvement des bêtes</li>
+                            <li>Promotion de nouvelles filières (pisciculture, cuniculture, apiculture)</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Faible couverture vétérinaire</li>
+                            <li>Insuffisance des couloirs de transhumance (conflits éleveurs/agriculteurs)</li>
+                            <li>Assèchement des points d'eau en saison sèche</li>
+                            <li>Surpâturage</li>
+                            <li>Développement des épizooties (grippe aviaire)</li>
+                            <li>Insuffisance des capitaux dans le secteur</li>
+                            <li>Faible valorisation des produits de l'élevage</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Renforcer les soins vétérinaires</li>
+                            <li>Créer des couloirs de transhumance suffisants</li>
+                            <li>Aménager des retenues d'eau</li>
+                            <li>Promouvoir la culture des plantes fourragères</li>
+                            <li>Développer la pisciculture continentale</li>
+                            <li>Améliorer la production de viande, lait et œufs</li>
+                            <li>Faciliter l'accès aux capitaux pour les éleveurs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PÊCHE -->
+                <div class="domaine" id="peche">
+                    <div class="domaine-title">🐟 PÊCHE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Accroître le niveau de développement en assurant une grande disponibilité des produits halieutiques sur les marchés nationaux et internationaux.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Réglementation de la pêche</li>
+                            <li>Promotion de l'aquaculture</li>
+                            <li>Renforcement des capacités des pêcheurs</li>
+                            <li>Installation des comités de pêche pour la gestion durable des pêcheries</li>
+                            <li>Reboisement des berges et pêcheries</li>
+                            <li>Lutte contre la surexploitation des cours d'eau</li>
+                            <li>Interdiction des techniques de pêche prohibées (filet à mailles fines, Acadja)</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Amenuisement des ressources halieutiques</li>
+                            <li>Surexploitation des cours et plans d'eau</li>
+                            <li>Utilisation de techniques de pêche traditionnelles et prohibées</li>
+                            <li>Ensablement des cours d'eau par les végétaux flottants</li>
+                            <li>Pollution des eaux par les déchets</li>
+                            <li>Absence de techniques modernes de conservation des produits</li>
+                            <li>Faible niveau de développement des activités halieutiques</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Réglementer strictement la pêche</li>
+                            <li>Promouvoir l'aquaculture</li>
+                            <li>Renforcer les capacités des pêcheurs</li>
+                            <li>Interdire les techniques de pêche prohibées</li>
+                            <li>Lutter contre les végétaux flottants</li>
+                            <li>Installer des comités de gestion des pêcheries</li>
+                            <li>Mettre en œuvre plusieurs projets de développement durable des pêcheries</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTEUR SECONDAIRE -->
+            <div class="secteur" id="secondaire">
+                <div class="secteur-title">🏭 SECTEUR SECONDAIRE</div>
+
+                <!-- INDUSTRIE -->
+                <div class="domaine" id="industrie">
+                    <div class="domaine-title">🏭 INDUSTRIE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Faire de l'industrialisation du Bénin un modèle réussi de la sous-région ; promouvoir la création d'entreprises compétitives et valoriser les matières premières locales.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Création du ministère de la Petite et Moyenne Entreprise</li>
+                            <li>Création des lycées d'enseignement professionnel</li>
+                            <li>Création des zones franches industrielles (Sème-Kpodji, Ouidah)</li>
+                            <li>Création de la nouvelle cimenterie du Bénin (NOCIBE)</li>
+                            <li>Intensification de la recherche minière</li>
+                            <li>Restructuration et renforcement des capacités de la CCIB</li>
+                            <li>Effort de diversification des sources d'énergie</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Absence d'industries lourdes de pointe</li>
+                            <li>Dépendance énergétique vis-à-vis de l'extérieur</li>
+                            <li>Dépendance technologique vis-à-vis de l'extérieur</li>
+                            <li>Dépendance en capitaux vis-à-vis de l'extérieur</li>
+                            <li>Absence d'une véritable politique énergétique</li>
+                            <li>Faible valorisation des matières premières locales</li>
+                            <li>Non compétitivité des produits béninois</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Promouvoir le développement des industries lourdes de pointe</li>
+                            <li>Assurer l'indépendance énergétique et technologique</li>
+                            <li>Intensifier la prospection du sol et sous-sol</li>
+                            <li>Promouvoir la valorisation des matières premières locales</li>
+                            <li>Rendre efficaces toutes les zones franches industrielles</li>
+                            <li>Créer quelques industries agro-alimentaires</li>
+                            <li>Songer à une répartition spatiale judicieuse des unités industrielles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ARTISANAT -->
+                <div class="domaine" id="artisanat">
+                    <div class="domaine-title">🎨 ARTISANAT</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Faire de l'artisanat un secteur bien organisé à l'horizon 2025 ; améliorer les conditions des cadres, renforcer le savoir-faire des artisans et assurer leur protection.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Installation du Conseil Supérieur de l'Artisanat (CSA)</li>
+                            <li>Élaboration de la Politique Nationale de Développement de l'Artisanat (PNDA)</li>
+                            <li>Recensement des artisans</li>
+                            <li>Création d'un Salon de l'Artisanat</li>
+                            <li>Organisation périodique de formations pour le recyclage des artisans</li>
+                            <li>Création de la Banque de l'Artisanat</li>
+                            <li>Organisation des foires artisanales pour la valorisation des produits</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Faible organisation du secteur</li>
+                            <li>Manque de financement des artisans</li>
+                            <li>Absence de formation professionnelle continue</li>
+                            <li>Faible valorisation des produits artisanaux</li>
+                            <li>Manque de protection des artisans</li>
+                            <li>Faible compétitivité des produits artisanaux</li>
+                            <li>Insuffisance des infrastructures d'accueil</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Organiser le secteur à travers le CSA</li>
+                            <li>Faciliter l'accès au crédit aux artisans</li>
+                            <li>Organiser des formations périodiques de recyclage</li>
+                            <li>Valoriser les produits artisanaux via des foires</li>
+                            <li>Recenser et enregistrer tous les artisans</li>
+                            <li>Promouvoir l'artisanat de production et de transformation</li>
+                            <li>Créer une banque dédiée à l'artisanat</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- EXPLOITATION FORESTIÈRE -->
+                <div class="domaine" id="foret">
+                    <div class="domaine-title">🌲 EXPLOITATION FORESTIÈRE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Assurer une meilleure gestion de la filière bois, accroître les revenus des acteurs du sous-secteur, et viser une gestion durable des ressources forestières du pays.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Plan d'action environnemental</li>
+                            <li>Création de l'Agence Béninoise pour l'Environnement (ABE)</li>
+                            <li>Réglementation des feux de végétation tardifs</li>
+                            <li>Institution de la Journée nationale de l'Arbre (1er juin depuis 1985)</li>
+                            <li>Promotion du gaz domestique pour réduire la pression sur les ressources végétales</li>
+                            <li>Création de forêts sacrées (Maré Maro, Bante, Pira, etc.)</li>
+                            <li>Programme 10 millions d'arbres</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Déforestation</li>
+                            <li>Érosion et dégradation des sols</li>
+                            <li>Épuisement des sols</li>
+                            <li>Pression sur les ressources ligneuses</li>
+                            <li>Perturbations climatiques</li>
+                            <li>Déséquilibre des écosystèmes</li>
+                            <li>Pollutions de toutes sortes</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Promouvoir la mécanisation pour réduire les feux de brousse</li>
+                            <li>Réglementer les feux de végétation</li>
+                            <li>Promouvoir le gaz domestique</li>
+                            <li>Renforcer la surveillance des forêts</li>
+                            <li>Développer les forêts sacrées</li>
+                            <li>Lutter contre les végétaux flottants</li>
+                            <li>Mettre en œuvre le programme de reboisement (10 millions d'arbres)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTEUR TERTIAIRE -->
+            <div class="secteur" id="tertiaire">
+                <div class="secteur-title">🛒 SECTEUR TERTIAIRE</div>
+
+                <!-- COMMERCE -->
+                <div class="domaine" id="commerce">
+                    <div class="domaine-title">🛒 COMMERCE</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Doter le pays d'un commerce moderne, instrument de développement social, de sauvegarde de l'environnement et des intérêts des consommateurs ; inverser la tendance déficitaire de la balance commerciale.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Diversification des partenaires commerciaux (France, Italie, Chine, Indonésie…)</li>
+                            <li>Initiation du guichet public et Programme de Vérification des Importations (PVI)</li>
+                            <li>Lutte contre la fraude et la contrebande</li>
+                            <li>Allègement de la procédure douanière</li>
+                            <li>Signature d'accords tarifaires dans la sous-région</li>
+                            <li>Construction des marchés modernes sur le territoire</li>
+                            <li>Création de la CCIB et de centres d'échanges</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Commerce informel dominant</li>
+                            <li>Contrebande et fraude fiscale</li>
+                            <li>Déficit de la balance commerciale</li>
+                            <li>Manque de marchés modernes</li>
+                            <li>Faible diversification des partenaires commerciaux</li>
+                            <li>Procédures douanières lourdes</li>
+                            <li>Faible compétitivité des produits béninois à l'export</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Lutter contre le commerce informel</li>
+                            <li>Lutter contre la contrebande et la fraude fiscale</li>
+                            <li>Encourager la consommation endogène</li>
+                            <li>Alléger les procédures douanières</li>
+                            <li>Créer un instrument monétaire efficace</li>
+                            <li>Concevoir une fiscalité applicable aux activités informelles</li>
+                            <li>Dynamiser les marchés intérieurs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TRANSPORTS -->
+                <div class="domaine" id="transports">
+                    <div class="domaine-title">🚗 TRANSPORTS</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Faire évoluer le Bénin de pays de transit vers une plateforme de service logistique, en le dotant d'infrastructures modernes de transport.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Construction de nombreux axes routiers à l'intérieur du pays</li>
+                            <li>Construction d'un échangeur à Godomey</li>
+                            <li>Réaménagement de l'axe routier autour du port de Cotonou</li>
+                            <li>Achat de nouvelles locomotives pour les transports ferroviaires</li>
+                            <li>Sécurisation de la zone portuaire et renforcement des infrastructures</li>
+                            <li>Aménagement du port autonome de Cotonou (l'un des plus modernes de la sous-région)</li>
+                            <li>Projet de construction d'un nouvel aéroport à Glo-Djigbé</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Réseau routier insuffisant et dégradé</li>
+                            <li>Insécurité routière</li>
+                            <li>Faible développement du transport ferroviaire</li>
+                            <li>Infrastructure portuaire vieillissante</li>
+                            <li>Dépendance aux infrastructures de transit</li>
+                            <li>Faible mobilité des personnes et des biens</li>
+                            <li>Insuffisance des voies d'accès aux zones rurales</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Construire et entretenir les axes routiers nationaux</li>
+                            <li>Combattre l'insécurité routière</li>
+                            <li>Réhabiliter les lignes de chemin de fer</li>
+                            <li>Moderniser le port autonome de Cotonou</li>
+                            <li>Construire un second port en eau profonde à Sèmè</li>
+                            <li>Étendre le tarmac de l'aéroport Cardinal Bernardin Gantin</li>
+                            <li>Développer le transport multimodal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TOURISME -->
+                <div class="domaine" id="tourisme">
+                    <div class="domaine-title">🏖️ TOURISME</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Faire du tourisme un maillon clé de l'économie béninoise par la valorisation des sites touristiques et des potentialités culturelles.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Aménagement de certains sites touristiques</li>
+                            <li>Réhabilitation de l'embarcadère de Ganvié</li>
+                            <li>Construction de complexes hôteliers dans les villes touristiques (Grand-Popo…)</li>
+                            <li>Réhabilitation des palais et musées royaux</li>
+                            <li>Promotion des danses traditionnelles (Agbadja, Tèkè, Poba, Zinli…)</li>
+                            <li>Élaboration d'un agenda culturel</li>
+                            <li>Construction des salles de théâtre et de verdure</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Sites touristiques peu aménagés</li>
+                            <li>Insuffisance des infrastructures hôtelières</li>
+                            <li>Faible promotion du tourisme à l'international</li>
+                            <li>Insécurité sur les sites touristiques</li>
+                            <li>Manque d'accès aux sites (enclavement)</li>
+                            <li>Absence d'agenda culturel structuré</li>
+                            <li>Faible valorisation du patrimoine culturel</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Aménager et sécuriser les sites touristiques</li>
+                            <li>Désenclavement des sites par des voies d'accès</li>
+                            <li>Réhabiliter les palais et musées royaux</li>
+                            <li>Promouvoir les danses et cultures traditionnelles</li>
+                            <li>Développer durablement le tourisme dans les parcs W et de la Pendjari</li>
+                            <li>Mettre en place un fonds de bonification des crédits culturels</li>
+                            <li>Élaborer un agenda culturel national</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TÉLÉCOMMUNICATIONS -->
+                <div class="domaine" id="telecom">
+                    <div class="domaine-title">📡 TÉLÉCOMMUNICATIONS</div>
+
+                    <div class="section-block objective">
+                        <h4>🎯 Objectif global</h4>
+                        <p>Développer les télécommunications pour connecter le Bénin et assurer sa modernisation numérique.</p>
+                    </div>
+
+                    <div class="section-block efforts">
+                        <h4>✅ 7 Efforts clés</h4>
+                        <ul>
+                            <li>Installation de nombreux réseaux GSM (MTN, Moov, Celtis)</li>
+                            <li>Définition d'un cadre réglementant le régime de la téléphonie mobile (2016)</li>
+                            <li>Nomination des membres de l'organe transitoire de l'autorité de régulation des télécommunications</li>
+                            <li>Ouverture du capital du Bénin Télécom SA</li>
+                            <li>Dénopolisation de l'espace audiovisuel</li>
+                            <li>Lutte contre la cybercriminalité</li>
+                            <li>Modernisation des réseaux de communication</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block problems">
+                        <h4>⚠️ 7 Problèmes clés</h4>
+                        <ul>
+                            <li>Faible couverture réseau en zones rurales</li>
+                            <li>Coût élevé des communications</li>
+                            <li>Cybercriminalité en hausse</li>
+                            <li>Monopole dans l'espace audiovisuel</li>
+                            <li>Insuffisance du cadre réglementaire</li>
+                            <li>Faible développement du numérique</li>
+                            <li>Dépendance technologique vis-à-vis de l'extérieur</li>
+                        </ul>
+                    </div>
+
+                    <div class="section-block solutions">
+                        <h4>💡 7 Solutions clés</h4>
+                        <ul>
+                            <li>Étendre les réseaux GSM à tout le territoire</li>
+                            <li>Réglementer efficacement le secteur des télécommunications</li>
+                            <li>Lutter contre la cybercriminalité</li>
+                            <li>Ouvrir le capital de Bénin Télécom à des investisseurs</li>
+                            <li>Dénopoliser l'espace audiovisuel</li>
+                            <li>Moderniser les infrastructures de communication</li>
+                            <li>Promouvoir l'accès au numérique pour tous</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIP BOX -->
+            <div class="tip-box">
+                <strong>📌 Astuce mémorisation :</strong> Pour chaque domaine, retiens le schéma <strong>O → E → P → S</strong> (Objectif → Efforts → Problèmes → Solutions)
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📚 Cours : Politiques de Développement du Bénin | Structure pédagogique complète</p>
+            <p>Pour chaque secteur et domaine : Objectif global → 7 Efforts clés → 7 Problèmes clés → 7 Solutions clés</p>
+        </div>
+    </div>
+
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Back to top button functionality
+        window.addEventListener('scroll', function() {
+            const btn = document.querySelector('.back-to-top');
+            if (window.pageYOffset > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add click animation to table of contents
+        document.querySelectorAll('.toc-item a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
